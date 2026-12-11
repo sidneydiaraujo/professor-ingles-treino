@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino de pronúncia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Sans:opsz,wght@9..40,500..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9f1fa,#0d1520);--card:light-dark(#fff,#16212e);--soft:light-dark(#f2f6fb,#1d2a39);
+--ink:light-dark(#0f1b2a,#e8eef6);--mut:light-dark(#5b6b7d,#9aabbf);--line:light-dark(#d6e1ee,#2a394b);
+--acc:#2f5bea;--acc2:light-dark(#e6ecfd,#1e2f5c);
+--ok:light-dark(#0b7a43,#45d08a);--okb:light-dark(#e3f5ea,#123425);
+--mid:light-dark(#9a5a00,#f0aa45);--midb:light-dark(#fdf0dc,#3a2a12);
+--bad:light-dark(#c0242b,#ff6b6f);--badb:light-dark(#fde6e6,#3d1719);
+--sh:0 0 0 1px light-dark(rgba(15,27,42,.05),rgba(255,255,255,.04)),0 12px 32px -12px light-dark(rgba(15,27,42,.18),rgba(0,0,0,.5))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px;display:grid;gap:16px}
+header p{margin:0;color:var(--mut);font-size:13px;font-weight:700}
+h1,h2,.ref,.scores b{font-family:"DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(30px,8vw,38px);line-height:1.05;margin:2px 0 0}
+h2{font-size:17px;margin:0 0 10px}
+.card{background:var(--card);border-radius:24px;padding:18px;box-shadow:var(--sh)}
+button,select,input,textarea{font:inherit;font-size:16px;color:var(--ink)}
+button{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:700;cursor:pointer;transition:background .2s}
+button:hover{background:var(--soft)}
+button.ic{width:44px;padding:0;font-size:22px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.main{background:linear-gradient(135deg,#4f7bff,#2346c9);border:0;color:#fff;font-size:18px;min-height:60px;flex:1}
+button.main.rec{background:linear-gradient(135deg,#ff6b6f,#c0242b)}
+select,input,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+label{font-size:13px;font-weight:700;color:var(--mut);display:block;margin:12px 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ref{font-size:clamp(22px,5.5vw,28px);line-height:1.25;font-weight:600;margin:12px 0;min-height:2.5em}
+.foco{display:inline-block;margin-top:10px;background:var(--acc2);color:var(--acc);font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}
+.scores div{background:var(--soft);border-radius:14px;padding:12px}
+.scores b{display:block;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}
+.scores span{font-size:12px;font-weight:700;color:var(--mut)}
+.scores .hero{grid-column:span 2;background:var(--acc2)}.scores .hero b{font-size:48px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.w,.ph span{border:0;border-radius:999px;padding:0 14px;min-height:44px;font-size:18px;display:inline-flex;align-items:center;gap:6px}
+.w small,.ph small{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.ok{color:var(--ok);background:var(--okb)}.mid{color:var(--mid);background:var(--midb)}.bad{color:var(--bad);background:var(--badb)}
+.w.om,.w.ins{color:var(--mut);background:var(--soft);outline:1px dashed var(--mut)}.w.ins{text-decoration:line-through}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ph span{min-height:36px;padding:0 12px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;border-left:6px solid var(--acc);margin:8px 0}
+.msg{color:var(--mut);font-size:14px;min-height:1.5em;margin:8px 0 0}
+.msg.err{color:var(--bad);font-weight:700}
+details summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-family:"DM Sans",sans-serif}
+details.card{padding:6px 18px}details[open].card{padding-bottom:18px}
+textarea{min-height:180px;font-size:14px;font-family:ui-monospace,monospace;margin-top:10px}
+small,.nota{color:var(--mut);font-size:13px}
+.hist{padding-left:20px;margin:0 0 12px}.hist li{margin:4px 0}.hist b{font-variant-numeric:tabular-nums}
+#det h2{margin-top:14px}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .35s both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<main>
+<header><p>Professor de inglês</p><h1>Treino de pronúncia</h1></header>
+
+<details class="card" id="cfg">
+<summary>Configuração do Azure</summary>
+<label for="key">Chave do recurso Speech</label>
+<input id="key" type="password" autocomplete="off" placeholder="cole a chave (fica só neste aparelho)">
+<label for="reg">Região</label>
+<input id="reg" placeholder="ex.: brazilsouth" value="brazilsouth">
+<label for="voz">Voz modelo</label>
+<select id="voz"><option>en-US-JennyNeural</option><option>en-US-GuyNeural</option><option>en-US-AvaNeural</option><option>en-US-AndrewNeural</option></select>
+<div class="row" style="margin:12px 0"><button id="salvar">Salvar</button></div>
+<small>A chave fica guardada só no navegador deste aparelho. Não coloque a chave no repositório.</small>
+</details>
+
+<section class="card">
+<label for="grupo" style="margin-top:0">Treino</label>
+<select id="grupo"></select>
+<div class="foco" id="foco"></div>
+<div class="ref" id="ref"></div>
+<div class="row">
+<button class="ic" id="ant" aria-label="Frase anterior">‹</button>
+<button class="ic" id="prox" aria-label="Próxima frase">›</button>
+<button id="ouvir">Ouvir modelo</button>
+<button id="editar">Frase própria</button>
+</div>
+<div id="propria" hidden>
+<label for="txt">Escreva a frase em inglês</label>
+<input id="txt" lang="en">
+</div>
+<div class="row" style="margin-top:16px"><button class="main" id="gravar">Falar agora</button></div>
+<div class="msg" id="msg" role="status"></div>
+</section>
+
+<section class="card" id="res" hidden>
+<h2>Resultado</h2>
+<div class="scores" id="scores"></div>
+<div class="words" id="words"></div>
+<small>Toque numa palavra para ver som por som.</small>
+<div id="det"></div>
+</section>
+
+<section class="card">
+<h2>Sessão de hoje</h2>
+<ol class="hist" id="hist"></ol>
+<div class="row">
+<button id="copiar">Copiar resumo para o professor</button>
+<button id="limpar">Nova sessão</button>
+</div>
+<textarea id="resumo" readonly hidden aria-label="Resumo da sessão"></textarea>
+<small>Cole o resumo no Claude (celular ou PC) com o repositório professor-ingles aberto: ele registra em sessoes/ e monta o próximo treino.</small>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.53.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+
+// Dicas em português para os sons que mais pegam falante de PT-BR (alfabeto IPA do Azure)
+const DICAS = {
+  'θ': 'TH sem voz (think): ponta da língua entre os dentes e sopre. Não é T nem F.',
+  'ð': 'TH com voz (this, the): língua entre os dentes e faça a garganta vibrar. Não é D.',
+  'ɪ': 'I curto (sit, this): mais aberto e rápido que o nosso I, quase um "ê" fechado.',
+  'i': 'I longo (meet, sheet): segure o "iii" mais tempo, sorrindo.',
+  'h': 'H aspirado (how, help): só ar saindo, como embaçar um vidro. Não raspe a garganta como no R carioca.',
+  'ɹ': 'R inglês (ready): enrole a língua para trás sem tocar no céu da boca.',
+  'æ': 'Æ (team de "that", "plan"): boca bem aberta, entre "é" e "á".',
+  'ʌ': 'Som de "but", "up": um "â" curto e relaxado.',
+  'ə': 'Schwa: vogal fraca e curta, quase engolida.',
+  'ʊ': 'U curto (good, put): curto e relaxado, sem esticar.',
+  'u': 'U longo (do, you): lábios arredondados, mais longo.',
+  'ŋ': 'NG final (working): termine no fundo da boca, sem soltar um "gue".',
+  'l': 'L final (feel, will): a língua encosta atrás dos dentes; não vire "u".',
+  'w': 'W (we, work): lábios bem arredondados antes de abrir.',
+  'v': 'V (very): dentes de cima no lábio de baixo, com voz. Não é B.',
+  'z': 'Z (is, was): com zumbido; o S final de verbo costuma soar Z.',
+  't': 'T final: solte de leve ou segure; não acrescente "i" ("worki" não).',
+  'd': 'D final (planned): termine no D sem acrescentar vogal ("plannedi" não).',
+  'dʒ': 'J de "job": como "dj".',
+  'tʃ': 'CH de "check": como "tch".',
+  'ʃ': 'SH (should): como o nosso "ch" de "chave".',
+  'ɛ': 'É curto (get, help).',
+  'ɑ': 'A aberto e longo (start, part).',
+  'ɔ': 'Ó aberto (thought, talk).'
+};
+const dica = p => DICAS[p] || DICAS[p.replace(/ː/g,'')] || '';
+
+let grupos = [], gi = 0, fi = 0, propria = false, ocupado = false;
+let sessao = store.get('sessao', { data: hoje(), tentativas: [] });
+if (sessao.data !== hoje()) sessao = { data: hoje(), tentativas: [] };
+
+const cfg = store.get('cfg', {});
+if (cfg.key) $('key').value = cfg.key; else $('cfg').open = true;
+if (cfg.reg) $('reg').value = cfg.reg;
+if (cfg.voz) $('voz').value = cfg.voz;
+
+function msg(t, err) { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); }
+function frase() { return propria ? $('txt').value.trim() : (grupos[gi]?.frases[fi] || ''); }
+function render() {
+  const g = grupos[gi];
+  $('foco').textContent = propria ? 'Frase própria' : (g ? `Foco: ${g.foco}` : '');
+  $('ref').textContent = propria ? ($('txt').value || '…') : (g ? g.frases[fi] : '');
+}
+function chave() {
+  const key = $('key').value.trim(), reg = $('reg').value.trim();
+  if (!key || !reg) { $('cfg').open = true; msg('Cole a chave e a região do Azure primeiro.', true); return null; }
+  if (!window.SpeechSDK) { msg('O SDK do Azure não carregou. Confira a internet e recarregue.', true); return null; }
+  const c = SpeechSDK.SpeechConfig.fromSubscription(key, reg);
+  c.speechRecognitionLanguage = 'en-US';
+  c.speechSynthesisVoiceName = $('voz').value;
+  return c;
+}
+
+fetch('frases.json').then(r => r.json()).then(d => {
+  grupos = d;
+  $('grupo').innerHTML = d.map((g, i) => `<option value="${i}">${esc(g.grupo)}: ${esc(g.foco)}</option>`).join('');
+  const ult = store.get('pos', { gi: 0, fi: 0 });
+  gi = Math.min(ult.gi, d.length - 1); fi = Math.min(ult.fi, d[gi].frases.length - 1);
+  $('grupo').value = gi; render();
+}).catch(() => { msg('Não achei frases.json; use "Frase própria".', true); });
+
+$('grupo').onchange = e => { gi = +e.target.value; fi = 0; propria = false; $('propria').hidden = true; store.set('pos', { gi, fi }); render(); };
+$('prox').onclick = () => { propria = false; $('propria').hidden = true; fi = (fi + 1) % grupos[gi].frases.length; store.set('pos', { gi, fi }); render(); };
+$('ant').onclick = () => { propria = false; $('propria').hidden = true; const n = grupos[gi].frases.length; fi = (fi - 1 + n) % n; store.set('pos', { gi, fi }); render(); };
+$('editar').onclick = () => { propria = !propria; $('propria').hidden = !propria; if (propria) $('txt').focus(); render(); };
+$('txt').oninput = render;
+$('salvar').onclick = () => { store.set('cfg', { key: $('key').value.trim(), reg: $('reg').value.trim(), voz: $('voz').value }); $('cfg').open = false; msg('Configuração salva neste aparelho.'); };
+
+$('ouvir').onclick = () => {
+  const c = chave(); const t = frase(); if (!c || !t) return;
+  const s = new SpeechSDK.SpeechSynthesizer(c, SpeechSDK.AudioConfig.fromDefaultSpeakerOutput());
+  msg('Tocando o modelo…');
+  s.speakTextAsync(t, r => { s.close(); msg(r.reason === SpeechSDK.ResultReason.SynthesizingAudioCompleted ? 'Agora repita.' : 'Falha ao tocar: ' + (r.errorDetails || ''), r.reason !== SpeechSDK.ResultReason.SynthesizingAudioCompleted); },
+    e => { s.close(); msg('Falha ao tocar: ' + e, true); });
+};
+
+$('gravar').onclick = () => {
+  if (ocupado) return;
+  const c = chave(); const t = frase(); if (!c) return;
+  if (!t) { msg('Escolha ou escreva uma frase.', true); return; }
+  const pa = new SpeechSDK.PronunciationAssessmentConfig(t, SpeechSDK.PronunciationAssessmentGradingSystem.HundredMark, SpeechSDK.PronunciationAssessmentGranularity.Phoneme, true);
+  pa.phonemeAlphabet = 'IPA';
+  pa.enableProsodyAssessment = true;
+  const rec = new SpeechSDK.SpeechRecognizer(c, SpeechSDK.AudioConfig.fromDefaultMicrophoneInput());
+  pa.applyTo(rec);
+  ocupado = true; $('gravar').classList.add('rec'); $('gravar').textContent = 'Ouvindo… fale a frase';
+  msg('');
+  const fim = () => { ocupado = false; rec.close(); $('gravar').classList.remove('rec'); $('gravar').textContent = 'Falar agora'; };
+  rec.recognizeOnceAsync(r => {
+    fim();
+    if (r.reason !== SpeechSDK.ResultReason.RecognizedSpeech) {
+      const det = r.reason === SpeechSDK.ResultReason.Canceled ? SpeechSDK.CancellationDetails.fromResult(r).errorDetails : 'não ouvi nada; fale mais perto do microfone';
+      msg('Não deu: ' + det, true); return;
+    }
+    let j; try { j = JSON.parse(r.properties.getProperty(SpeechSDK.PropertyId.SpeechServiceResponse_JsonResult)); } catch { msg('Resposta do Azure ilegível.', true); return; }
+    mostrar(t, j);
+  }, e => { fim(); msg('Erro: ' + e, true); });
+};
+
+function cor(s) { return s >= 80 ? 'ok' : s >= 60 ? 'mid' : 'bad'; }
+function pa(o) { return o?.PronunciationAssessment || o || {}; }
+
+function mostrar(ref, j) {
+  const nb = j.NBest?.[0] || {}; const g = pa(nb);
+  const notas = [['Pronúncia', g.PronScore], ['Precisão', g.AccuracyScore], ['Fluência', g.FluencyScore], ['Completude', g.CompletenessScore], ['Entonação', g.ProsodyScore]].filter(x => x[1] != null);
+  $('scores').innerHTML = notas.map(([n, v], i) => `<div class="${i ? '' : 'hero'}"><b class="${cor(v)}" style="background:none">${Math.round(v)}</b><span>${n}</span></div>`).join('');
+  const words = (nb.Words || []).map(w => {
+    const a = pa(w); const tipo = a.ErrorType || 'None';
+    return { w: w.Word, s: a.AccuracyScore ?? 0, tipo, ph: (w.Phonemes || []).map(p => ({ p: p.Phoneme, s: pa(p).AccuracyScore ?? 0 })) };
+  });
+  $('words').innerHTML = words.map((w, i) => {
+    const cl = w.tipo === 'Omission' ? 'om' : w.tipo === 'Insertion' ? 'ins' : cor(w.s);
+    const rot = w.tipo === 'Omission' ? 'faltou' : w.tipo === 'Insertion' ? 'a mais' : Math.round(w.s);
+    return `<button class="w ${cl}" data-i="${i}">${esc(w.w)} <small>${rot}</small></button>`;
+  }).join('');
+  $('det').innerHTML = '';
+  $('words').onclick = e => { const b = e.target.closest('.w'); if (b) detalhe(words[+b.dataset.i]); };
+  const pior = words.filter(w => w.tipo === 'None' || w.tipo === 'Mispronunciation').sort((a, b) => a.s - b.s)[0];
+  if (pior && pior.s < 80) detalhe(pior);
+  $('res').hidden = false;
+  sessao.tentativas.push({ hora: new Date().toTimeString().slice(0, 5), frase: ref, ouvido: nb.Display || j.DisplayText || '', notas: Object.fromEntries(notas.map(([n, v]) => [n, Math.round(v)])), palavras: words });
+  store.set('sessao', sessao); hist();
+}
+
+function detalhe(w) {
+  if (!w) return;
+  const ruins = w.ph.filter(p => p.s < 70);
+  const dicas = [...new Set(ruins.map(p => dica(p.p)).filter(Boolean))];
+  $('det').innerHTML = `<h2>${esc(w.w)}: ${w.tipo === 'Omission' ? 'não falada' : w.tipo === 'Insertion' ? 'palavra a mais' : Math.round(w.s) + ' de precisão'}</h2>
+    <div class="ph">${w.ph.map(p => `<span class="${cor(p.s)}">/${esc(p.p)}/ <small>${Math.round(p.s)}</small></span>`).join('')}</div>
+    ${dicas.map(d => `<div class="tip">${esc(d)}</div>`).join('')}`;
+}
+
+function fracos() {
+  const m = {};
+  for (const t of sessao.tentativas) for (const w of t.palavras) for (const p of w.ph) {
+    (m[p.p] ||= { n: 0, soma: 0, ex: new Set() }); m[p.p].n++; m[p.p].soma += p.s; if (p.s < 70) m[p.p].ex.add(w.w);
+  }
+  return Object.entries(m).map(([p, v]) => ({ p, media: Math.round(v.soma / v.n), n: v.n, ex: [...v.ex] })).filter(x => x.media < 80).sort((a, b) => a.media - b.media);
+}
+
+function hist() {
+  $('hist').innerHTML = sessao.tentativas.map(t => `<li><b>${esc(t.notas['Pronúncia'] ?? t.notas['Precisão'] ?? '?')}</b> · ${esc(t.hora)} · ${esc(t.frase)}</li>`).join('') || '<li>Nenhuma tentativa ainda.</li>';
+}
+
+function resumo() {
+  const ts = sessao.tentativas;
+  const media = k => { const v = ts.map(t => t.notas[k]).filter(x => x != null); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : '-'; };
+  const L = [`# Sessão ${sessao.data} (treino de pronúncia, Azure)`, '', `Tentativas: ${ts.length}. Média: pronúncia ${media('Pronúncia')}, precisão ${media('Precisão')}, fluência ${media('Fluência')}, entonação ${media('Entonação')}.`, '', '## Sons mais fracos (média < 80)'];
+  const f = fracos();
+  L.push(...(f.length ? f.slice(0, 8).map(x => `- /${x.p}/ média ${x.media} em ${x.n} ocorrências${x.ex.length ? '; erros em: ' + x.ex.slice(0, 6).join(', ') : ''}`) : ['- nenhum abaixo de 80']));
+  L.push('', '## Tentativas');
+  for (const t of ts) {
+    const ruins = t.palavras.filter(w => w.tipo !== 'None' || w.s < 70).map(w => `${w.w}${w.tipo !== 'None' ? ' [' + w.tipo + ']' : ''} ${Math.round(w.s)} (${w.ph.filter(p => p.s < 70).map(p => '/' + p.p + '/ ' + Math.round(p.s)).join(' ')})`);
+    L.push(`- ${t.hora} "${t.frase}": ${Object.entries(t.notas).map(([k, v]) => k + ' ' + v).join(', ')}${t.ouvido ? `; o Azure ouviu: "${t.ouvido}"` : ''}${ruins.length ? '\n  - problemas: ' + ruins.join('; ') : ''}`);
+  }
+  L.push('', 'Professor: registre em sessoes/' + sessao.data + '.md e monte o próximo treino focado nos sons mais fracos.');
+  return L.join('\n');
+}
+
+$('copiar').onclick = async () => {
+  const t = resumo(); $('resumo').value = t; $('resumo').hidden = false;
+  try { await navigator.clipboard.writeText(t); msg('Resumo copiado. Cole no Claude.'); }
+  catch { $('resumo').select(); msg('Não consegui copiar sozinho: o texto está selecionado abaixo, copie manualmente.'); }
+};
+$('limpar').onclick = () => { if ($('limpar').dataset.c) { sessao = { data: hoje(), tentativas: [] }; store.set('sessao', sessao); hist(); $('resumo').hidden = true; $('limpar').textContent = 'Nova sessão'; delete $('limpar').dataset.c; msg('Sessão zerada.'); } else { $('limpar').dataset.c = 1; $('limpar').textContent = 'Toque de novo para apagar'; } };
+
+hist();
+
+// #demo: resposta de exemplo no formato do Azure, para ver a tela sem chave (não grava na sessão real)
+if (location.hash === '#demo') {
+  const P = (p, s) => ({ Phoneme: p, PronunciationAssessment: { AccuracyScore: s } });
+  const W = (w, s, t, ph) => ({ Word: w, PronunciationAssessment: { AccuracyScore: s, ErrorType: t }, Phonemes: ph });
+  sessao = { data: hoje(), tentativas: [] }; store.set = () => {};
+  mostrar('I think this is the third thing on the list.', { NBest: [{ Display: 'I tink this is the third ting on the list.', PronunciationAssessment: { PronScore: 71, AccuracyScore: 68, FluencyScore: 84, CompletenessScore: 100, ProsodyScore: 76 },
+    Words: [W('I', 98, 'None', [P('a', 98), P('ɪ', 97)]), W('think', 42, 'Mispronunciation', [P('θ', 18), P('ɪ', 74), P('ŋ', 60), P('k', 90)]), W('this', 81, 'None', [P('ð', 66), P('ɪ', 88), P('s', 92)]), W('is', 93, 'None', [P('ɪ', 90), P('z', 95)]), W('the', 88, 'None', [P('ð', 80), P('ə', 95)]),
+      W('third', 55, 'Mispronunciation', [P('θ', 30), P('ɝ', 70), P('d', 66)]), W('thing', 47, 'Mispronunciation', [P('θ', 22), P('ɪ', 70), P('ŋ', 58)]), W('on', 95, 'None', [P('ɑ', 94), P('n', 96)]), W('the', 90, 'None', [P('ð', 85), P('ə', 95)]), W('list', 77, 'None', [P('l', 72), P('ɪ', 79), P('s', 88), P('t', 70)])] }] });
+  msg('Exemplo de demonstração (dados fictícios).');
+}
+}
+</script>
+</body>
+</html>

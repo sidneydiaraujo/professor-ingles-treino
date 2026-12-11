@@ -1,0 +1,37 @@
+[
+  {"grupo": "Sons difíceis", "foco": "θ ð (TH)", "frases": [
+    "I think this is the third thing on the list.",
+    "They thought the other team was there.",
+    "Thank you for the feedback, I'll think about it."
+  ]},
+  {"grupo": "Sons difíceis", "foco": "ɪ x iː (ship / sheep)", "frases": [
+    "This sprint is shorter than the last one.",
+    "We need to meet with the team this week.",
+    "Please fill in the sheet before the meeting."
+  ]},
+  {"grupo": "Sons difíceis", "foco": "h x r (house / rouse)", "frases": [
+    "How can I help the team?",
+    "He had a hard time with the release.",
+    "We are ready to review the roadmap."
+  ]},
+  {"grupo": "Sons difíceis", "foco": "final -ed", "frases": [
+    "We finished the work and delivered it on time.",
+    "The team planned, tested and released the feature.",
+    "I worked with them and they improved a lot."
+  ]},
+  {"grupo": "Daily", "foco": "frases de daily", "frases": [
+    "Yesterday I worked on the sprint review.",
+    "Today I will remove the blockers for the team.",
+    "I don't have any impediments right now."
+  ]},
+  {"grupo": "Entrevista", "foco": "falar de si", "frases": [
+    "I have been working as a Scrum Master for several years.",
+    "I helped my team improve predictability and delivery.",
+    "I believe a good team needs trust and clear goals."
+  ]},
+  {"grupo": "Reunião", "foco": "pedir e esclarecer", "frases": [
+    "Could you repeat that, please?",
+    "Let me check if I understood correctly.",
+    "What is the priority for this sprint?"
+  ]}
+]
